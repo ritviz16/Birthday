@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Madam Ji 🤍</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+    height:100vh;
+    width:100vw;
+    overflow:hidden;
+    font-family:'Poppins', sans-serif;
+}
+
+/* 🔐 LOCK SCREEN */
+#lockScreen{
+    position:fixed;
+    inset:0;
+    background:url('bg1.jpg') center/cover no-repeat;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    z-index:9999;
+    text-align:center;
+}
+
+#lockScreen h1{
+    font-family:'Dancing Script', cursive;
+    font-size:2.6rem;
+    color:white;
+    margin-bottom:20px;
+}
+
+/* ❤️ HEART PASSWORD */
+.heart-box{
+    position:relative;
+    width:160px;
+    height:140px;
+    background:#ff4d6d;
+    transform:rotate(-45deg);
+    box-shadow:0 0 25px #ff4d6d;
+    animation:pulse 2s infinite;
+}
+
+.heart-box::before,
+.heart-box::after{
+    content:"";
+    position:absolute;
+    width:160px;
+    height:140px;
+    background:#ff4d6d;
+    border-radius:50%;
+}
+.heart-box::before{top:-70px;left:0;}
+.heart-box::after{left:70px;top:0;}
+
+@keyframes pulse{
+    0%,100%{box-shadow:0 0 20px #ff4d6d;}
+    50%{box-shadow:0 0 40px #ff99ac;}
+}
+
+.heart-content{
+    position:absolute;
+    inset:0;
+    transform:rotate(45deg);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+.heart-content input{
+    width:130px;
+    padding:8px;
+    border:none;
+    border-radius:20px;
+    outline:none;
+    text-align:center;
+}
+
+.heart-content button{
+    margin-top:8px;
+    padding:7px 18px;
+    border:none;
+    border-radius:20px;
+    background:white;
+    color:#ff4d6d;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+/* ❌ SHAKE */
+.shake{
+    animation:shake 0.4s;
+}
+@keyframes shake{
+    0%{transform:translateX(0) rotate(-45deg);}
+    25%{transform:translateX(-6px) rotate(-45deg);}
+    50%{transform:translateX(6px) rotate(-45deg);}
+    75%{transform:translateX(-6px) rotate(-45deg);}
+    100%{transform:translateX(0) rotate(-45deg);}
+}
+
+/* 🎞 SLIDES */
+.slide{
+    position:fixed;
+    inset:0;
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:25px;
+    opacity:0;
+    transition:opacity 2s ease;
+}
+.slide.show{opacity:1;}
+
+.text{
+    font-family:'Dancing Script', cursive;
+    color:white;
+    font-size:clamp(1.8rem,4vw,2.5rem);
+    min-height:200px;
+}
+
+/* 💫 FLOAT */
+.float{
+    position:absolute;
+    bottom:-40px;
+    font-size:20px;
+    animation:floatUp linear infinite;
+}
+@keyframes floatUp{
+    to{transform:translateY(-110vh);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" src="music.mp3" loop></audio>
+
+<!-- 🔐 LOCK -->
+<div id="lockScreen">
+    <h1>💖 Our Special Date 💖</h1>
+    <div class="heart-box" id="heart">
+        <div class="heart-content">
+            <input type="password" id="pass" placeholder="loveyou">
+            <button onclick="unlock()">Unlock 💌</button>
+        </div>
+    </div>
+</div>
+
+<!-- 🎞 SLIDES -->
+<div class="slide" style="background-image:url('bg2.jpg')">
+    <div class="text" data-text="
+Happy Birthday Madam Ji 🎂🤍
+
+Aaj ka din mere liye bohot khaas hai,
+kyunki isi din meri zindagi ko aap mile,
+aur sab kuch khoobsurat ho gaya 🥹
+"></div>
+</div>
+
+<div class="slide" style="background-image:url('bg3.jpg')">
+    <div class="text" data-text="
+Main perfect nahi hoon, par dil se aapka hoon ❤️
+
+Aapki muskurahat meri sabse badi taaqat hai,
+aapka saath mujhe har din sambhalta hai,
+aur aapke bina sab adhoora lagta hai 💔
+"></div>
+</div>
+
+<div class="slide" style="background-image:url('bg4.jpg')">
+    <div class="text" data-text="
+Bas itni si dua hai ki aap hamesha mere saath raho 🤞
+
+Zindagi ke har mod par aapka haath mere haath mein ho,
+kyunki aap meri duniya ho Madam Ji,
+aur main hamesha sirf aapka rahunga 🤍
+"></div>
+</div>
+
+<div class="slide" style="background-image:url('bg5.jpg')">
+    <div class="text" data-text="
+🎉 Enjoy Your Birthday Madam Ji 🎉
+
+Love You So Much ❤️
+"></div>
+</div>
+
+<script>
+const correctPass = "loveyou";
+const slides = document.querySelectorAll(".slide");
+let index = 0;
+
+function unlock(){
+    const input = document.getElementById("pass").value;
+    const heart = document.getElementById("heart");
+
+    if(input === correctPass){
+        document.getElementById("lockScreen").remove();
+        document.getElementById("bgMusic").play();
+        showSlide();
+        setInterval(createFloat, 400);
+    }else{
+        heart.classList.add("shake");
+        setTimeout(()=>heart.classList.remove("shake"),400);
+    }
+}
+
+function typeText(el, text, i=0){
+    if(i < text.length){
+        el.innerHTML += text.charAt(i) === "\n" ? "<br>" : text.charAt(i);
+        setTimeout(()=>typeText(el,text,i+1),40);
+    }
+}
+
+function showSlide(){
+    const slide = slides[index];
+    const textEl = slide.querySelector(".text");
+    const text = textEl.dataset.text.trim();
+
+    slide.classList.add("show");
+    textEl.innerHTML = "";
+    typeText(textEl, text);
+
+    setTimeout(()=>{
+        slide.classList.remove("show");
+        index++;
+        if(index < slides.length) showSlide();
+    },10000);
+}
+
+function createFloat(){
+    const f = document.createElement("div");
+    f.className="float";
+    f.innerHTML = Math.random()>0.5 ? "❤️" : "⭐";
+    f.style.left = Math.random()*100 + "vw";
+    f.style.animationDuration = Math.random()*3 + 4 + "s";
+    document.body.appendChild(f);
+    setTimeout(()=>f.remove(),7000);
+}
+</script>
+
+</body>
+</html>
